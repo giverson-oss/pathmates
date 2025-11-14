@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathMates - Your Matches</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .matches-remaining {
+            text-align: center;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .card-container {
+            max-width: 500px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 2.5rem;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card.swipe-left {
+            animation: swipeLeft 0.5s ease;
+        }
+
+        .profile-card.swipe-right {
+            animation: swipeRight 0.5s ease;
+        }
+
+        @keyframes swipeLeft {
+            to {
+                transform: translateX(-800px) rotate(-30deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes swipeRight {
+            to {
+                transform: translateX(800px) rotate(30deg);
+                opacity: 0;
+            }
+        }
+
+        .resume-link {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .resume-link:hover {
+            background: #764ba2;
+        }
+
+        .profile-header {
+            margin-bottom: 1.5rem;
+            padding-right: 5rem;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .match-score {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .profile-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .section-value {
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .intro-section {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .intro-section .section-value {
+            font-size: 1rem;
+            color: #555;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .clubs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .club-tag {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .pass-btn {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .pass-btn:hover {
+            background: #e5e7eb;
+            transform: scale(1.05);
+        }
+
+        .connect-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .connect-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .no-more-matches {
+            text-align: center;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .no-more-matches h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .no-more-matches p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #764ba2;
+        }
+
+        /* Resume Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #f3f4f6;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #e5e7eb;
+        }
+
+        .resume-container {
+            margin-top: 1rem;
+        }
+
+        .resume-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .resume-header h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-header p {
+            color: #666;
+        }
+
+        .resume-section {
+            margin-bottom: 2rem;
+        }
+
+        .resume-section h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .resume-section p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .resume-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-item-title {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .resume-item-date {
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        .resume-item-subtitle {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .profile-card {
+                padding: 2rem;
+            }
+
+            .profile-name {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Find Your PathMate</h1>
+        <p>Discover co-founders who match your vision</p>
+    </div>
+
+    <div class="matches-remaining" id="matches-remaining">
+        Loading matches...
+    </div>
+
+    <div class="card-container" id="card-container">
+        <!-- Profile cards will be dynamically inserted here -->
+    </div>
+
+    <!-- Resume Modal -->
+    <div class="modal" id="resume-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeResumeModal()">×</button>
+            <div class="resume-container" id="resume-content">
+                <!-- Resume content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample user profile (would come from login/session)
+        let currentUser = {
+            name: "John Doe",
+            email: "john.doe@wharton.upenn.edu",
+            industry: "Technology",
+            role: "CEO",
+            location: "San Francisco, CA",
+            clubs: ["Entrepreneurship Club", "Technology Club", "FinTech Club"]
+        };
+
+        // Load current user from localStorage
+        function loadCurrentUser() {
+            const savedData = localStorage.getItem('userProfile');
+            if (savedData) {
+                const userData = JSON.parse(savedData);
+                currentUser = {
+                    name: userData.name,
+                    email: userData.email,
+                    industry: userData.industry,
+                    role: userData.role,
+                    location: userData.location,
+                    clubs: userData.clubs
+                };
+            }
+        }
+
+        // Sample profiles (in real app, these would come from backend)
+        let allProfiles = [
+            {
+                id: 1,
+                name: "Sarah Chen",
+                email: "sarah.chen@wharton.upenn.edu",
+                gradYear: "2025",
+                industry: "Technology",
+                role: "CTO",
+                location: "San Francisco, CA",
+                clubs: ["Technology Club", "AI & Analytics Club", "FinTech Club"],
+                intro: "Passionate technologist looking to revolutionize cloud infrastructure with an entrepreneurial co-founder.",
+                resume: {
+                    education: "BS Computer Science, Stanford University",
+                    experience: [
+                        {
+                            title: "Senior Software Engineer",
+                            company: "Google",
+                            date: "2020-2024",
+                            description: "Led development of cloud infrastructure serving 100M+ users"
+                        },
+                        {
+                            title: "Software Engineer",
+                            company: "Facebook",
+                            date: "2018-2020",
+                            description: "Built machine learning models for content recommendation"
+                        }
+                    ],
+                    skills: "Python, JavaScript, Cloud Architecture, Machine Learning, Team Leadership"
+                },
+                matchScore: 95
+            },
+            {
+                id: 2,
+                name: "Michael Rodriguez",
+                email: "michael.rodriguez@wharton.upenn.edu",
+                gradYear: "2026",
+                industry: "Technology",
+                role: "COO",
+                location: "San Francisco, CA",
+                clubs: ["Entrepreneurship Club", "Technology Club"],
+                intro: "Former Amazon ops lead seeking technical co-founder to scale the next big marketplace.",
+                resume: {
+                    education: "BA Economics, UC Berkeley",
+                    experience: [
+                        {
+                            title: "Operations Manager",
+                            company: "Amazon",
+                            date: "2019-2024",
+                            description: "Managed operations for $50M revenue business unit"
+                        },
+                        {
+                            title: "Business Analyst",
+                            company: "McKinsey & Company",
+                            date: "2017-2019",
+                            description: "Consulted on operational efficiency for Fortune 500 clients"
+                        }
+                    ],
+                    skills: "Operations Management, Strategy, Process Optimization, Analytics"
+                },
+                matchScore: 88
+            },
+            {
+                id: 3,
+                name: "Emily Thompson",
+                email: "emily.thompson@wharton.upenn.edu",
+                gradYear: "2025",
+                industry: "Healthcare",
+                role: "CEO",
+                location: "San Francisco, CA",
+                clubs: ["Health Care Club", "Entrepreneurship Club"],
+                intro: "Physician entrepreneur ready to transform healthcare delivery with innovative digital solutions.",
+                resume: {
+                    education: "MD, Johns Hopkins University",
+                    experience: [
+                        {
+                            title: "Medical Director",
+                            company: "Kaiser Permanente",
+                            date: "2018-2024",
+                            description: "Led digital health initiatives reaching 500K+ patients"
+                        },
+                        {
+                            title: "Attending Physician",
+                            company: "UCSF Medical Center",
+                            date: "2015-2018",
+                            description: "Provided patient care and led clinical research"
+                        }
+                    ],
+                    skills: "Healthcare Strategy, Digital Health, Clinical Leadership, Product Development"
+                },
+                matchScore: 82
+            },
+            {
+                id: 4,
+                name: "David Kim",
+                email: "david.kim@wharton.upenn.edu",
+                gradYear: "2026",
+                industry: "Technology",
+                role: "CTO",
+                location: "New York, NY",
+                clubs: ["Technology Club", "Blockchain Club", "AI & Analytics Club"],
+                intro: "Blockchain expert from Stripe and Coinbase looking to build the future of decentralized finance.",
+                resume: {
+                    education: "MS Computer Science, MIT",
+                    experience: [
+                        {
+                            title: "Tech Lead",
+                            company: "Stripe",
+                            date: "2020-2024",
+                            description: "Led engineering team building payment infrastructure"
+                        },
+                        {
+                            title: "Software Engineer",
+                            company: "Coinbase",
+                            date: "2018-2020",
+                            description: "Developed blockchain solutions for cryptocurrency trading"
+                        }
+                    ],
+                    skills: "Blockchain, Full-Stack Development, System Architecture, Team Management"
+                },
+                matchScore: 78
+            },
+            {
+                id: 5,
+                name: "Jessica Martinez",
+                email: "jessica.martinez@wharton.upenn.edu",
+                gradYear: "2025",
+                industry: "FinTech",
+                role: "CFO",
+                location: "San Francisco, CA",
+                clubs: ["FinTech Club", "Finance Club", "Technology Club"],
+                intro: "Finance leader with PayPal and Goldman Sachs experience seeking visionary founder to disrupt fintech.",
+                resume: {
+                    education: "BA Finance, University of Pennsylvania",
+                    experience: [
+                        {
+                            title: "Finance Director",
+                            company: "PayPal",
+                            date: "2019-2024",
+                            description: "Managed $200M budget and led financial planning"
+                        },
+                        {
+                            title: "Senior Financial Analyst",
+                            company: "Goldman Sachs",
+                            date: "2016-2019",
+                            description: "Conducted financial analysis for tech sector M&A deals"
+                        }
+                    ],
+                    skills: "Financial Planning, Corporate Finance, Fundraising, Strategic Planning"
+                },
+                matchScore: 85
+            }
+        ];
+
+        let currentProfileIndex = 0;
+        let passedProfiles = JSON.parse(localStorage.getItem('passedProfiles') || '[]');
+
+        // Filter out passed profiles and limit to top 20
+        let availableProfiles = allProfiles
+            .filter(profile => !passedProfiles.includes(profile.id))
+            .sort((a, b) => b.matchScore - a.matchScore)
+            .slice(0, 20);
+
+        function updateMatchesRemaining() {
+            const remaining = availableProfiles.length - currentProfileIndex;
+            document.getElementById('matches-remaining').textContent = 
+                `${remaining} potential co-founder${remaining !== 1 ? 's' : ''} remaining`;
+        }
+
+        function createProfileCard(profile) {
+            return `
+                <div class="profile-card" id="current-card">
+                    <button class="resume-link" onclick="viewResume(${profile.id})">📄 View Resume</button>
+                    
+                    <div class="profile-header">
+                        <div class="profile-name">${profile.name}</div>
+                        <span class="match-score">${profile.matchScore}% Match</span>
+                    </div>
+
+                    <div class="intro-section">
+                        <div class="section-value">"${profile.intro}"</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">Wharton Class Year</div>
+                        <div class="section-value">${profile.gradYear}</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">Desired Industry</div>
+                        <div class="section-value">${profile.industry}</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">Desired Position</div>
+                        <div class="section-value">${profile.role}</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">Location</div>
+                        <div class="section-value">${profile.location}</div>
+                    </div>
+
+                    <div class="profile-section">
+                        <div class="section-label">Club Affiliations</div>
+                        <div class="clubs-container">
+                            ${profile.clubs.map(club => `<span class="club-tag">${club}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button class="action-btn pass-btn" onclick="passProfile()">
+                            ✕ Pass
+                        </button>
+                        <button class="action-btn connect-btn" onclick="connectProfile(${profile.id})">
+                            ✓ Connect
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showProfile() {
+            const container = document.getElementById('card-container');
+            
+            if (currentProfileIndex >= availableProfiles.length) {
+                container.innerHTML = `
+                    <div class="no-more-matches">
+                        <h2>You've seen all your matches!</h2>
+                        <p>Check back later for new potential co-founders, or refine your profile to see more matches.</p>
+                        <a href="confirm-details.html" class="back-btn">Update My Profile</a>
+                    </div>
+                `;
+                document.getElementById('matches-remaining').textContent = 'No more matches available';
+                return;
+            }
+
+            const profile = availableProfiles[currentProfileIndex];
+            container.innerHTML = createProfileCard(profile);
+            updateMatchesRemaining();
+        }
+
+        function passProfile() {
+            const card = document.getElementById('current-card');
+            card.classList.add('swipe-left');
+            
+            const profile = availableProfiles[currentProfileIndex];
+            passedProfiles.push(profile.id);
+            localStorage.setItem('passedProfiles', JSON.stringify(passedProfiles));
+            
+            setTimeout(() => {
+                currentProfileIndex++;
+                showProfile();
+            }, 500);
+        }
+
+        function connectProfile(profileId) {
+            const card = document.getElementById('current-card');
+            card.classList.add('swipe-right');
+            
+            const profile = availableProfiles.find(p => p.id === profileId);
+            
+            // Find relevant experience based on user's industry
+            let relevantExperience = '';
+            if (profile.resume.experience && profile.resume.experience.length > 0) {
+                const firstExp = profile.resume.experience[0];
+                relevantExperience = `I was particularly impressed by your experience as ${firstExp.title} at ${firstExp.company}`;
+            }
+
+            // Find matching clubs
+            const matchingClubs = profile.clubs.filter(club => currentUser.clubs.includes(club));
+            let clubsMessage = '';
+            if (matchingClubs.length > 0) {
+                clubsMessage = ` I also noticed we're both involved in ${matchingClubs[0]}`;
+            }
+            
+            setTimeout(() => {
+                const subject = encodeURIComponent(`Let's Connect - PathMates`);
+                const body = encodeURIComponent(
+`Hi ${profile.name},
+
+I came across your profile on PathMates and was really impressed by your background. ${relevantExperience}.${clubsMessage}
+
+Given your expertise in ${profile.industry} and my interest in ${currentUser.industry}, I'd love to connect and learn more about your work. I'm always looking to expand my network with talented people working on interesting projects, and I think we could have some great conversations about opportunities in our fields.
+
+Would you be open to grabbing coffee or hopping on a quick call? I'd be excited to hear about what you're working on and share what I've been up to as well.
+
+Looking forward to connecting!
+
+Best,
+${currentUser.name}`
+                );
+                
+                // Open email client
+                window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+                
+                currentProfileIndex++;
+                showProfile();
+            }, 300);
+        }
+
+        function viewResume(profileId) {
+            const profile = availableProfiles.find(p => p.id === profileId);
+            const modal = document.getElementById('resume-modal');
+            const content = document.getElementById('resume-content');
+            
+            // Build resume HTML
+            const resumeHTML = `
+                <div class="resume-header">
+                    <h2>${profile.name}</h2>
+                    <p>${profile.email} • ${profile.location}</p>
+                </div>
+
+                <div class="resume-section">
+                    <h3>Education</h3>
+                    <p>${profile.resume.education}</p>
+                </div>
+
+                <div class="resume-section">
+                    <h3>Experience</h3>
+                    ${profile.resume.experience.map(exp => `
+                        <div class="resume-item">
+                            <div class="resume-item-header">
+                                <span class="resume-item-title">${exp.title}</span>
+                                <span class="resume-item-date">${exp.date}</span>
+                            </div>
+                            <div class="resume-item-subtitle">${exp.company}</div>
+                            <p>${exp.description}</p>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="resume-section">
+                    <h3>Skills</h3>
+                    <p>${profile.resume.skills}</p>
+                </div>
+
+                <div class="resume-section">
+                    <h3>Clubs & Affiliations</h3>
+                    <p>${profile.clubs.join(', ')}</p>
+                </div>
+            `;
+            
+            content.innerHTML = resumeHTML;
+            modal.classList.add('show');
+        }
+
+        function closeResumeModal() {
+            const modal = document.getElementById('resume-modal');
+            modal.classList.remove('show');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('resume-modal');
+            if (event.target === modal) {
+                closeResumeModal();
+            }
+        }
+
+        // Initialize the page
+        window.onload = () => {
+            loadCurrentUser();
+            showProfile();
+        };
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                passProfile();
+            } else if (e.key === 'ArrowRight') {
+                const profile = availableProfiles[currentProfileIndex];
+                if (profile) {
+                    connectProfile(profile.id);
+                }
+            } else if (e.key === 'Escape') {
+                closeResumeModal();
+            }
+        });
+    </script>
+</body>
+</html>

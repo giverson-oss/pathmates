@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Details - Pathmates</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* ========================================
+           MAIN CONTAINER
+           ======================================== */
+        .confirm-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            margin: 0 auto;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========================================
+           HEADER
+           ======================================== */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ========================================
+           DETAIL SECTIONS
+           ======================================== */
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .detail-section h2 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        /* ========================================
+           EDIT MODE INPUTS
+           ======================================== */
+        .detail-value input,
+        .detail-value select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .detail-value input:focus,
+        .detail-value select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .detail-value select[multiple] {
+            height: 120px;
+        }
+
+        /* ========================================
+           CLUBS DISPLAY
+           ======================================== */
+        .clubs-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .club-tag {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* ========================================
+           BUTTONS
+           ======================================== */
+        .edit-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .edit-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .save-btn {
+            flex: 1;
+            padding: 1rem;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            display: none;
+        }
+
+        .save-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .save-btn.show {
+            display: block;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 1rem;
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .cancel-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .cancel-btn.show {
+            display: block;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            margin-top: 2rem;
+        }
+
+        .confirm-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .confirm-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 768px) {
+            .confirm-container {
+                padding: 2rem;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+                gap: 0.25rem;
+            }
+
+            .detail-label {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confirm-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Confirm Your Details</h1>
+            <p>Please review your information before proceeding</p>
+        </div>
+
+        <!-- Personal Information Section -->
+        <div class="detail-section">
+            <h2>Personal Information</h2>
+            <div class="detail-row">
+                <div class="detail-label">Full Name</div>
+                <div class="detail-value">
+                    <span class="view-mode" id="name-view">John Doe</span>
+                    <input type="text" class="edit-mode" id="name-edit" style="display: none;">
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Email</div>
+                <div class="detail-value">
+                    <span class="view-mode" id="email-view">john.doe@example.com</span>
+                    <input type="email" class="edit-mode" id="email-edit" style="display: none;">
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Graduation Year</div>
+                <div class="detail-value">
+                    <span class="view-mode" id="grad-year-view">2025</span>
+                    <input type="number" class="edit-mode" id="grad-year-edit" style="display: none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Details Section -->
+        <div class="detail-section">
+            <h2>Professional Details</h2>
+            <div class="detail-row">
+                <div class="detail-label">Industry</div>
+                <div class="detail-value">
+                    <span class="view-mode" id="industry-view">Technology</span>
+                    <input type="text" class="edit-mode" id="industry-edit" style="display: none;">
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Role Interest</div>
+                <div class="detail-value">
+                    <span class="view-mode" id="role-view">CEO</span>
+                    <input type="text" class="edit-mode" id="role-edit" style="display: none;">
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Post-Grad Location</div>
+                <div class="detail-value">
+                    <span class="view-mode" id="location-view">San Francisco</span>
+                    <input type="text" class="edit-mode" id="location-edit" style="display: none;">
+                </div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Resume</div>
+                <div class="detail-value" id="resume">Resume.pdf</div>
+            </div>
+        </div>
+
+        <!-- Club Affiliations Section -->
+        <div class="detail-section">
+            <h2>Club Affiliations</h2>
+            <div class="clubs-list view-mode" id="clubs">
+                <span class="club-tag">Entrepreneurship Club</span>
+                <span class="club-tag">Technology Club</span>
+                <span class="club-tag">Finance Club</span>
+            </div>
+            <select class="edit-mode" id="clubs-edit" multiple style="display: none;">
+                <!-- Clubs will be populated by JavaScript -->
+            </select>
+        </div>
+
+        <!-- About You Section -->
+        <div class="detail-section">
+            <h2>About You</h2>
+            <div class="detail-row">
+                <div class="detail-label">Introduction</div>
+                <div class="detail-value">
+                    <span class="view-mode" id="intro-view">Passionate entrepreneur looking for a technical co-founder to build the next big thing.</span>
+                    <input type="text" class="edit-mode" id="intro-edit" style="display: none;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <button class="edit-btn" onclick="toggleEditMode()">Edit Details</button>
+
+        <div class="button-group">
+            <button class="save-btn" onclick="saveChanges()">Save Changes</button>
+            <button class="cancel-btn" onclick="cancelEdit()">Cancel</button>
+        </div>
+
+        <button class="confirm-btn" onclick="confirmAndProceed()">Confirm and Proceed to My PathMates</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        /* ========================================
+           DATA CONSTANTS
+           ======================================== */
+        // All Wharton MBA clubs
+        const allClubs = [
+            "Adam Smith Society", "Aerospace and Defense Club", "Africa Business Forum", "Africa Investment Partners",
+            "Africa Student Association", "African American MBA Association", "Agribusiness and Food Security Club",
+            "AI & Analytics Club", "Angel Investing Club", "Art Club", "Asian American Association of MBAs",
+            "Australia & New Zealand Club", "Badminton Club", "Basketball Club", "Beauty Club", "Beer Club",
+            "Biotech Group", "Black Investment Club", "Blockchain Club", "Boxing Club", "Brazil Club", "Canada Club",
+            "Caribbean Business Initiative Club", "Catholic Club", "Christian Fellowship", "Cigar Club", "Cinema Club",
+            "Cocktail Club", "Coffee Club", "Common Cents", "Consulting Club", "Crew Team", "Dance Studio",
+            "Digital Health Club", "Disability Empowerment Action League", "Education Club", "Entrepreneurship Club",
+            "Entrepreneurship Through Acquisition", "Equestrian Club", "Esports & Gaming Club", "Europe Club",
+            "Family Business Club", "Femtech Club", "Finance Club", "FinTech Club", "First Generation Club", "Follies",
+            "Food Club", "Football Club", "Founders Club", "Francophone Club", "Future Mobility Club",
+            "General Management Club", "German Club", "Global Health Volunteers", "Golf Club", "Greater China Club",
+            "GUIDE", "Health Care Club", "Hispanic-American MBA Association", "Hockey League", "Impact Investing Partners",
+            "India Club", "Innovation and Design Club", "Investment Management Club", "Israel Club", "Italian Club",
+            "Japan Club", "Jewish Associate of MBAs", "Kids Club", "Korea Club", "Latin American Student Association",
+            "Latter-Day Saint Student Association", "Male Allies", "Media and Entertainment Club",
+            "Middle East and North Africa Club", "Mountaineering and Climbing Club", "Muslim Students Network",
+            "One for the World", "Outdoors Club", "Padel Club", "Partners Club", "Photography Club", "Poker Club",
+            "Private Equity and Venture Capital Club", "Pub", "Quantitative Finance Club", "Real Estate Club",
+            "Rebuilding Together Philadelphia", "Restructuring and Distressed Investing Club", "Retail Club",
+            "Roadrunners and Triathletes Club", "Rugby Football Club", "Russia and Former Soviet Union Club",
+            "Sailing Club", "Scotch and Whiskey Club", "Ski and Snowboard Club", "Social Impact Club",
+            "South Asian American Association of MBAs", "Southeast Asia Club", "Sports Business Club", "Squash Club",
+            "Storytellers", "Strategy & Board Games Club", "Sustainable Business Club", "Taiwan Club",
+            "Techno & House Music Club", "Technology Club", "Tennis Club", "Travel and Hospitality Club",
+            "Veterans Club", "Volleyball Club", "Weightlifting Club", "Wharton Graduate Association", "Wine Club",
+            "Women in Business", "Women in Investing", "Women's Rugby Club", "Yoga and Wellness Club", "Youth Mentors Club"
+        ];
+
+        /* ========================================
+           STATE MANAGEMENT
+           ======================================== */
+        let isEditMode = false;
+        let userData = {};
+
+        /* ========================================
+           DATA LOADING
+           ======================================== */
+        /**
+         * Load user data from localStorage or use default data
+         * Populates both view and edit mode elements
+         */
+        function loadUserData() {
+            // Try to load saved data from localStorage
+            const savedData = localStorage.getItem('userProfile');
+            
+            if (savedData) {
+                userData = JSON.parse(savedData);
+            } else {
+                // Use default sample data if no saved data exists
+                userData = {
+                    name: "John Doe",
+                    email: "john.doe@wharton.upenn.edu",
+                    gradYear: "2025",
+                    industry: "Technology",
+                    role: "CEO",
+                    location: "San Francisco, CA",
+                    resume: "JohnDoe_Resume.pdf",
+                    clubs: ["Entrepreneurship Club", "Technology Club", "FinTech Club"],
+                    intro: "Passionate entrepreneur looking for a technical co-founder to build the next big thing in AI."
+                };
+            }
+
+            // Populate view mode elements
+            document.getElementById('name-view').textContent = userData.name;
+            document.getElementById('email-view').textContent = userData.email;
+            document.getElementById('grad-year-view').textContent = userData.gradYear;
+            document.getElementById('industry-view').textContent = userData.industry;
+            document.getElementById('role-view').textContent = userData.role;
+            document.getElementById('location-view').textContent = userData.location;
+            document.getElementById('resume').textContent = userData.resume || "No resume uploaded";
+            document.getElementById('intro-view').textContent = userData.intro;
+
+            // Populate edit mode elements
+            document.getElementById('name-edit').value = userData.name;
+            document.getElementById('email-edit').value = userData.email;
+            document.getElementById('grad-year-edit').value = userData.gradYear;
+            document.getElementById('industry-edit').value = userData.industry;
+            document.getElementById('role-edit').value = userData.role;
+            document.getElementById('location-edit').value = userData.location;
+            document.getElementById('intro-edit').value = userData.intro;
+
+            // Display clubs
+            displayClubs();
+
+            // Populate clubs dropdown
+            populateClubsSelect();
+        }
+
+        /* ========================================
+           UI DISPLAY FUNCTIONS
+           ======================================== */
+        /**
+         * Display clubs as tags in view mode
+         */
+        function displayClubs() {
+            const clubsContainer = document.getElementById('clubs');
+            clubsContainer.innerHTML = '';
+            
+            if (userData.clubs && userData.clubs.length > 0) {
+                userData.clubs.forEach(club => {
+                    const clubTag = document.createElement('span');
+                    clubTag.className = 'club-tag';
+                    clubTag.textContent = club;
+                    clubsContainer.appendChild(clubTag);
+                });
+            } else {
+                clubsContainer.innerHTML = '<span style="color: #999;">No clubs selected</span>';
+            }
+        }
+
+        /**
+         * Populate clubs dropdown with all available clubs
+         */
+        function populateClubsSelect() {
+            const clubsSelect = document.getElementById('clubs-edit');
+            clubsSelect.innerHTML = '';
+            
+            allClubs.forEach(club => {
+                const option = document.createElement('option');
+                option.value = club;
+                option.textContent = club;
+                if (userData.clubs.includes(club)) {
+                    option.selected = true;
+                }
+                clubsSelect.appendChild(option);
+            });
+        }
+
+        /* ========================================
+           EDIT MODE FUNCTIONS
+           ======================================== */
+        /**
+         * Toggle to edit mode
+         * Shows input fields and save/cancel buttons
+         */
+        function toggleEditMode() {
+            isEditMode = true;
+            
+            // Hide view mode, show edit mode
+            document.querySelectorAll('.view-mode').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.edit-mode').forEach(el => el.style.display = 'block');
+            
+            // Update button visibility
+            document.querySelector('.edit-btn').style.display = 'none';
+            document.querySelector('.confirm-btn').style.display = 'none';
+            document.querySelector('.save-btn').classList.add('show');
+            document.querySelector('.cancel-btn').classList.add('show');
+        }
+
+        /**
+         * Cancel editing
+         * Returns to view mode and reloads original data
+         */
+        function cancelEdit() {
+            isEditMode = false;
+            
+            // Show view mode, hide edit mode
+            document.querySelectorAll('.view-mode').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.edit-mode').forEach(el => el.style.display = 'none');
+            
+            // Update button visibility
+            document.querySelector('.edit-btn').style.display = 'inline-block';
+            document.querySelector('.confirm-btn').style.display = 'block';
+            document.querySelector('.save-btn').classList.remove('show');
+            document.querySelector('.cancel-btn').classList.remove('show');
+            
+            // Reload original data
+            loadUserData();
+        }
+
+        /**
+         * Save changes
+         * Updates userData object and saves to localStorage
+         */
+        function saveChanges() {
+            // Update userData with edited values
+            userData.name = document.getElementById('name-edit').value;
+            userData.email = document.getElementById('email-edit').value;
+            userData.gradYear = document.getElementById('grad-year-edit').value;
+            userData.industry = document.getElementById('industry-edit').value;
+            userData.role = document.getElementById('role-edit').value;
+            userData.location = document.getElementById('location-edit').value;
+            userData.intro = document.getElementById('intro-edit').value;
+            
+            // Update clubs from multiselect
+            const clubsSelect = document.getElementById('clubs-edit');
+            userData.clubs = Array.from(clubsSelect.selectedOptions).map(option => option.value);
+            
+            // Save to localStorage
+            localStorage.setItem('userProfile', JSON.stringify(userData));
+            
+            // Reload view with updated data
+            loadUserData();
+            
+            // Exit edit mode
+            isEditMode = false;
+            document.querySelectorAll('.view-mode').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.edit-mode').forEach(el => el.style.display = 'none');
+            document.querySelector('.edit-btn').style.display = 'inline-block';
+            document.querySelector('.confirm-btn').style.display = 'block';
+            document.querySelector('.save-btn').classList.remove('show');
+            document.querySelector('.cancel-btn').classList.remove('show');
+            
+            alert('Changes saved successfully!');
+        }
+
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+        /**
+         * Confirm details and proceed to matches page
+         */
+        function confirmAndProceed() {
+            // Mark profile as confirmed
+            localStorage.setItem('userProfileConfirmed', 'true');
+            console.log('User confirmed their details:', userData);
+            
+            // Redirect to matches page
+            window.location.href = 'matches.html';
+        }
+
+        /* ========================================
+           INITIALIZATION
+           ======================================== */
+        // Load user data when page loads
+        window.onload = loadUserData;
+    </script>
+</body>
+</html>

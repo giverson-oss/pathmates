@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Pathmates</title>
+    <style>
+        /* ========================================
+           GLOBAL STYLES
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* ========================================
+           SIGNUP CONTAINER
+           ======================================== */
+        .signup-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========================================
+           LOGO SECTION
+           ======================================== */
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* ========================================
+           FORM ELEMENTS
+           ======================================== */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Text Inputs */
+        input {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Select Dropdowns */
+        select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: white;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        select[multiple] {
+            height: 150px;
+        }
+
+        .select-hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        /* ========================================
+           FILE UPLOAD
+           ======================================== */
+        input[type="file"] {
+            padding: 0.5rem 0.875rem;
+        }
+
+        .file-upload-label {
+            display: inline-block;
+            padding: 0.875rem;
+            background: #f8f9fa;
+            border: 2px dashed #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-label:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .file-upload-label input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            font-size: 0.85rem;
+            color: #667eea;
+            margin-top: 0.5rem;
+        }
+
+        /* ========================================
+           BUTTONS
+           ======================================== */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           LOGIN LINK
+           ======================================== */
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 480px) {
+            .signup-container {
+                padding: 2rem;
+            }
+
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <!-- Logo Section -->
+        <div class="logo">
+            <h1>Pathmates</h1>
+            <p>Find your perfect co-founder</p>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+        </div>
+
+        <!-- Resume Upload -->
+        <div class="form-group">
+            <label for="resume">Upload Resume (Optional)</label>
+            <label class="file-upload-label">
+                <input type="file" id="resume" accept=".pdf,.doc,.docx" onchange="displayFileName()">
+                <span id="file-label">Click to upload or drag and drop</span>
+            </label>
+            <div id="file-name" class="file-name"></div>
+        </div>
+
+        <!-- Professional Details -->
+        <div class="form-group">
+            <label for="industry">Industry</label>
+            <input type="text" id="industry" placeholder="e.g., Technology, Healthcare, Finance" required>
+        </div>
+
+        <div class="form-group">
+            <label for="role">Role Interest</label>
+            <input type="text" id="role" placeholder="e.g., CEO, CTO, COO" required>
+        </div>
+
+        <!-- Club Affiliations -->
+        <div class="form-group">
+            <label for="clubs">Club Affiliations</label>
+            <select id="clubs" multiple>
+                <!-- All Wharton clubs listed here -->
+                <option value="Adam Smith Society">Adam Smith Society</option>
+                <option value="Aerospace and Defense Club">Aerospace and Defense Club</option>
+                <option value="Africa Business Forum">Africa Business Forum</option>
+                <option value="Africa Investment Partners">Africa Investment Partners</option>
+                <option value="Africa Student Association">Africa Student Association</option>
+                <option value="African American MBA Association">African American MBA Association</option>
+                <option value="Agribusiness and Food Security Club">Agribusiness and Food Security Club</option>
+                <option value="AI & Analytics Club">AI & Analytics Club</option>
+                <option value="Angel Investing Club">Angel Investing Club</option>
+                <option value="Art Club">Art Club</option>
+                <option value="Asian American Association of MBAs">Asian American Association of MBAs</option>
+                <option value="Australia & New Zealand Club">Australia & New Zealand Club</option>
+                <option value="Badminton Club">Badminton Club</option>
+                <option value="Basketball Club">Basketball Club</option>
+                <option value="Beauty Club">Beauty Club</option>
+                <option value="Beer Club">Beer Club</option>
+                <option value="Biotech Group">Biotech Group</option>
+                <option value="Black Investment Club">Black Investment Club</option>
+                <option value="Blockchain Club">Blockchain Club</option>
+                <option value="Boxing Club">Boxing Club</option>
+                <option value="Brazil Club">Brazil Club</option>
+                <option value="Canada Club">Canada Club</option>
+                <option value="Caribbean Business Initiative Club">Caribbean Business Initiative Club</option>
+                <option value="Catholic Club">Catholic Club</option>
+                <option value="Christian Fellowship">Christian Fellowship</option>
+                <option value="Cigar Club">Cigar Club</option>
+                <option value="Cinema Club">Cinema Club</option>
+                <option value="Cocktail Club">Cocktail Club</option>
+                <option value="Coffee Club">Coffee Club</option>
+                <option value="Common Cents">Common Cents</option>
+                <option value="Consulting Club">Consulting Club</option>
+                <option value="Crew Team">Crew Team</option>
+                <option value="Dance Studio">Dance Studio</option>
+                <option value="Digital Health Club">Digital Health Club</option>
+                <option value="Disability Empowerment Action League">Disability Empowerment Action League</option>
+                <option value="Education Club">Education Club</option>
+                <option value="Entrepreneurship Club">Entrepreneurship Club</option>
+                <option value="Entrepreneurship Through Acquisition">Entrepreneurship Through Acquisition</option>
+                <option value="Equestrian Club">Equestrian Club</option>
+                <option value="Esports & Gaming Club">Esports & Gaming Club</option>
+                <option value="Europe Club">Europe Club</option>
+                <option value="Family Business Club">Family Business Club</option>
+                <option value="Femtech Club">Femtech Club</option>
+                <option value="Finance Club">Finance Club</option>
+                <option value="FinTech Club">FinTech Club</option>
+                <option value="First Generation Club">First Generation Club</option>
+                <option value="Follies">Follies</option>
+                <option value="Food Club">Food Club</option>
+                <option value="Football Club">Football Club</option>
+                <option value="Founders Club">Founders Club</option>
+                <option value="Francophone Club">Francophone Club</option>
+                <option value="Future Mobility Club">Future Mobility Club</option>
+                <option value="General Management Club">General Management Club</option>
+                <option value="German Club">German Club</option>
+                <option value="Global Health Volunteers">Global Health Volunteers</option>
+                <option value="Golf Club">Golf Club</option>
+                <option value="Greater China Club">Greater China Club</option>
+                <option value="GUIDE">GUIDE</option>
+                <option value="Health Care Club">Health Care Club</option>
+                <option value="Hispanic-American MBA Association">Hispanic-American MBA Association</option>
+                <option value="Hockey League">Hockey League</option>
+                <option value="Impact Investing Partners">Impact Investing Partners</option>
+                <option value="India Club">India Club</option>
+                <option value="Innovation and Design Club">Innovation and Design Club</option>
+                <option value="Investment Management Club">Investment Management Club</option>
+                <option value="Israel Club">Israel Club</option>
+                <option value="Italian Club">Italian Club</option>
+                <option value="Japan Club">Japan Club</option>
+                <option value="Jewish Associate of MBAs">Jewish Associate of MBAs</option>
+                <option value="Kids Club">Kids Club</option>
+                <option value="Korea Club">Korea Club</option>
+                <option value="Latin American Student Association">Latin American Student Association</option>
+                <option value="Latter-Day Saint Student Association">Latter-Day Saint Student Association</option>
+                <option value="Male Allies">Male Allies</option>
+                <option value="Media and Entertainment Club">Media and Entertainment Club</option>
+                <option value="Middle East and North Africa Club">Middle East and North Africa Club</option>
+                <option value="Mountaineering and Climbing Club">Mountaineering and Climbing Club</option>
+                <option value="Muslim Students Network">Muslim Students Network</option>
+                <option value="One for the World">One for the World</option>
+                <option value="Outdoors Club">Outdoors Club</option>
+                <option value="Padel Club">Padel Club</option>
+                <option value="Partners Club">Partners Club</option>
+                <option value="Photography Club">Photography Club</option>
+                <option value="Poker Club">Poker Club</option>
+                <option value="Private Equity and Venture Capital Club">Private Equity and Venture Capital Club</option>
+                <option value="Pub">Pub</option>
+                <option value="Quantitative Finance Club">Quantitative Finance Club</option>
+                <option value="Real Estate Club">Real Estate Club</option>
+                <option value="Rebuilding Together Philadelphia">Rebuilding Together Philadelphia</option>
+                <option value="Restructuring and Distressed Investing Club">Restructuring and Distressed Investing Club</option>
+                <option value="Retail Club">Retail Club</option>
+                <option value="Roadrunners and Triathletes Club">Roadrunners and Triathletes Club</option>
+                <option value="Rugby Football Club">Rugby Football Club</option>
+                <option value="Russia and Former Soviet Union Club">Russia and Former Soviet Union Club</option>
+                <option value="Sailing Club">Sailing Club</option>
+                <option value="Scotch and Whiskey Club">Scotch and Whiskey Club</option>
+                <option value="Ski and Snowboard Club">Ski and Snowboard Club</option>
+                <option value="Social Impact Club">Social Impact Club</option>
+                <option value="South Asian American Association of MBAs">South Asian American Association of MBAs</option>
+                <option value="Southeast Asia Club">Southeast Asia Club</option>
+                <option value="Sports Business Club">Sports Business Club</option>
+                <option value="Squash Club">Squash Club</option>
+                <option value="Storytellers">Storytellers</option>
+                <option value="Strategy & Board Games Club">Strategy & Board Games Club</option>
+                <option value="Sustainable Business Club">Sustainable Business Club</option>
+                <option value="Taiwan Club">Taiwan Club</option>
+                <option value="Techno & House Music Club">Techno & House Music Club</option>
+                <option value="Technology Club">Technology Club</option>
+                <option value="Tennis Club">Tennis Club</option>
+                <option value="Travel and Hospitality Club">Travel and Hospitality Club</option>
+                <option value="Veterans Club">Veterans Club</option>
+                <option value="Volleyball Club">Volleyball Club</option>
+                <option value="Weightlifting Club">Weightlifting Club</option>
+                <option value="Wharton Graduate Association">Wharton Graduate Association</option>
+                <option value="Wine Club">Wine Club</option>
+                <option value="Women in Business">Women in Business</option>
+                <option value="Women in Investing">Women in Investing</option>
+                <option value="Women's Rugby Club">Women's Rugby Club</option>
+                <option value="Yoga and Wellness Club">Yoga and Wellness Club</option>
+                <option value="Youth Mentors Club">Youth Mentors Club</option>
+            </select>
+            <div class="select-hint">Hold Ctrl (Windows) or Cmd (Mac) to select multiple clubs</div>
+        </div>
+
+        <!-- Location and Graduation -->
+        <div class="form-group">
+            <label for="location">Post-Grad Location</label>
+            <input type="text" id="location" placeholder="e.g., San Francisco, New York, Remote" required>
+        </div>
+
+        <div class="form-group">
+            <label for="grad-year">Graduation Year</label>
+            <input type="number" id="grad-year" placeholder="e.g., 2025" min="2024" max="2030" required>
+        </div>
+
+        <!-- Introduction -->
+        <div class="form-group">
+            <label for="intro">Introductory Sentence</label>
+            <input type="text" id="intro" placeholder="Tell us a bit about yourself and what you're looking for" required>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="submit-btn" onclick="handleSignup()">Create Account</button>
+
+        <!-- Login Link -->
+        <div class="login-link">
+            Already have an account? <a href="index.html">Log In</a>
+            </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        /* ========================================
+           FILE UPLOAD HANDLER
+           ======================================== */
+        /**
+         * Display selected file name
+         * Updates UI to show which file was selected
+         */
+        function displayFileName() {
+            const fileInput = document.getElementById('resume');
+            const fileNameDisplay = document.getElementById('file-name');
+            const fileLabel = document.getElementById('file-label');
+            
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                fileNameDisplay.textContent = `Selected: ${fileName}`;
+                fileLabel.textContent = 'Change file';
+            } else {
+                fileNameDisplay.textContent = '';
+                fileLabel.textContent = 'Click to upload or drag and drop';
+            }
+        }
+
+        /* ========================================
+           FORM SUBMISSION
+           ======================================== */
+        /**
+         * Handle signup form submission
+         * Validates inputs, saves to localStorage, and redirects
+         */
+        function handleSignup() {
+            // Get all form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const resume = document.getElementById('resume').files[0];
+            const industry = document.getElementById('industry').value;
+            const role = document.getElementById('role').value;
+            const clubSelect = document.getElementById('clubs');
+            const clubs = Array.from(clubSelect.selectedOptions).map(option => option.value);
+            const location = document.getElementById('location').value;
+            const gradYear = document.getElementById('grad-year').value;
+            const intro = document.getElementById('intro').value;
+
+            // Validate required fields
+            if (!name || !email || !password || !confirmPassword || !industry || !role || !location || !gradYear || !intro) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Validate password match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            // Create user data object
+            const userData = {
+                name: name,
+                email: email,
+                gradYear: gradYear,
+                industry: industry,
+                role: role,
+                clubs: clubs,
+                location: location,
+                resume: resume ? resume.name : 'No resume uploaded',
+                intro: intro
+            };
+            
+            // Save to browser localStorage
+            localStorage.setItem('userProfile', JSON.stringify(userData));
+            
+            // Success message and redirect
+            alert('Account created successfully!');
+            window.location.href = 'index.html';
+        }
+
+        /* ========================================
+           KEYBOARD SHORTCUTS
+           ======================================== */
+        /**
+         * Allow Enter key to submit form from any input field
+         */
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleSignup();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
